@@ -1,0 +1,869 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3-Step Physical Condition Check — DynCare Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #141413;
+      --surface: #ffffff;
+      --surface-soft: #f5f4f0;
+      --charcoal: #141414;
+      --charcoal-hover: #2b2b2b;
+      --accent-slate: #5b635e;
+      --maroon-start: #9f1239;
+      --maroon-end: #be123c;
+      --text-main: #141414;
+      --text-muted: #686864;
+      --border-light: #e2e0d8;
+      --border-dark: #2c2c29;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
+    }
+
+    .display-heading {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    /* ================= DARK TOP NAVIGATION BAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(18, 18, 17, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-dark);
+      padding: 12px 24px;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .company-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 38px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      transform: scaleY(1.16);
+      transform-origin: left center;
+      display: inline-block;
+      background: linear-gradient(120deg, #ffffff 0%, #d4d2c8 60%, #8e9490 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-nav-outline {
+      color: #f5f4f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1px solid #3c3c38;
+      background: rgba(255, 255, 255, 0.04);
+      transition: all 0.2s;
+    }
+
+    .btn-nav-outline:hover {
+      background: #ffffff;
+      color: #141414;
+      border-color: #ffffff;
+    }
+
+    /* ================= FULL-WIDTH VERTICAL STUDIO CONTAINER ================= */
+    .studio-wrapper {
+      flex: 1;
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 24px 44px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (max-width: 640px) {
+      .studio-wrapper {
+        padding: 18px 14px 36px;
+        gap: 14px;
+      }
+    }
+
+    /* TOP COMPACT HEADER STRIP (LIGHT CARD ON DARK BG) */
+    .studio-header-strip {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .eyebrow-label {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: var(--accent-slate);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .eyebrow-label::before {
+      content: "";
+      width: 18px;
+      height: 2px;
+      background: var(--charcoal);
+      display: inline-block;
+    }
+
+    .studio-header-strip h1 {
+      font-size: 28px;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .client-badge {
+      background: #ebe9e3;
+      border: 1.5px solid #141414;
+      color: #141414;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 7px 14px;
+      border-radius: 999px;
+    }
+
+    /* ================= VERTICAL STEP BLOCKS (WHITE CARDS) ================= */
+    .step-section-card {
+      background: var(--surface);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 22px 24px 24px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.26);
+    }
+
+    @media (max-width: 640px) {
+      .step-section-card { padding: 16px; }
+    }
+
+    /* BRIGHT MAROON COLUMN BANNER FOR EACH STEP TITLE */
+    .step-header-banner {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 18px;
+      padding: 13px 18px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--maroon-start) 0%, var(--maroon-end) 100%);
+      box-shadow: 0 6px 16px rgba(159, 18, 57, 0.22);
+    }
+
+    .step-number-pill {
+      background: #ffffff;
+      color: var(--maroon-start);
+      font-family: 'Outfit', sans-serif;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+
+    .step-title-text {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    /* STEP 1: FULL-WIDTH CONDITION OPTIONS GRID */
+    .options-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .options-grid-3 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 520px) {
+      .options-grid-3 { grid-template-columns: 1fr; }
+    }
+
+    .choice-card {
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border-light);
+      border-radius: 13px;
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      color: var(--text-main);
+    }
+
+    .choice-card:hover {
+      border-color: #9e9b91;
+      background: #eeede7;
+    }
+
+    .choice-title {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #141414;
+    }
+
+    .choice-sub {
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    /* BRIGHT REFINED SELECTED COLORS (TASTEFUL & CRISP) */
+    .choice-card.selected.tone-fresh {
+      background: #dcfce7;
+      border-color: #16a34a;
+      box-shadow: 0 6px 16px rgba(22, 163, 74, 0.16);
+    }
+    .choice-card.selected.tone-fresh .choice-sub { color: #14532d; }
+
+    .choice-card.selected.tone-yellow {
+      background: #fef08a;
+      border-color: #ca8a04;
+      box-shadow: 0 6px 16px rgba(202, 138, 4, 0.18);
+    }
+    .choice-card.selected.tone-yellow .choice-sub { color: #713f12; }
+
+    .choice-card.selected.tone-orange {
+      background: #fed7aa;
+      border-color: #ea580c;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.18);
+    }
+    .choice-card.selected.tone-orange .choice-sub { color: #7c2d12; }
+
+    .choice-card.selected.tone-red {
+      background: #fecaca;
+      border-color: #dc2626;
+      box-shadow: 0 6px 16px rgba(220, 38, 38, 0.18);
+    }
+    .choice-card.selected.tone-red .choice-sub { color: #7f1d1d; }
+
+    /* STEP 2: SEVERITY ROW + FULL-WIDTH NOTES INPUT */
+    .options-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .options-grid-4 { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .options-grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .field-box label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .field-box input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #d4d2c8;
+      background: var(--surface-soft);
+      font-size: 13.5px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .field-box input:focus {
+      border-color: var(--charcoal);
+      background: #ffffff;
+    }
+
+    /* STEP 3: BRIGHT, HIGH-READABILITY RESULT CARD */
+    .result-panel {
+      border-radius: 16px;
+      padding: 24px 26px;
+      border: 1.5px solid var(--border-light);
+      border-left-width: 6px;
+      margin-bottom: 18px;
+      transition: all 0.25s ease;
+    }
+
+    .result-panel.status-green {
+      background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+      border-color: #86efac;
+      border-left-color: #16a34a;
+    }
+
+    .result-panel.status-yellow {
+      background: linear-gradient(135deg, #fefce8 0%, #fef08a 100%);
+      border-color: #fde047;
+      border-left-color: #ca8a04;
+    }
+
+    .result-panel.status-red {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border-color: #fca5a5;
+      border-left-color: #dc2626;
+    }
+
+    .result-top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .status-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    .status-green .status-tag { background: #15803d; color: #ffffff; }
+    .status-yellow .status-tag { background: #b45309; color: #ffffff; }
+    .status-red .status-tag { background: #b91c1c; color: #ffffff; }
+
+    .result-summary-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #1f2937;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(20, 20, 20, 0.1);
+    }
+
+    .result-headline {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #111827;
+      line-height: 1.25;
+    }
+
+    .result-guidance {
+      font-size: 14.5px;
+      color: #1f2937;
+      margin-bottom: 18px;
+      line-height: 1.6;
+    }
+
+    .result-metrics-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .result-metrics-bar { grid-template-columns: 1fr; }
+    }
+
+    .metric-cell {
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(20, 20, 20, 0.1);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+
+    .metric-cell strong {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+      color: var(--accent-slate);
+      margin-bottom: 3px;
+    }
+
+    .metric-cell span {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #141414;
+    }
+
+    /* ACTION BUTTONS ROW */
+    .action-buttons-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary-dark {
+      flex: 1;
+      min-width: 220px;
+      background: var(--charcoal);
+      color: #ffffff;
+      border: none;
+      padding: 14px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary-dark:hover {
+      background: var(--charcoal-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary-outline {
+      flex: 1;
+      min-width: 220px;
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1.5px solid var(--charcoal);
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-secondary-outline:hover {
+      background: var(--surface-soft);
+    }
+
+    .save-toast {
+      margin-top: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #15803d;
+      display: none;
+    }
+
+    /* ================= DARK FOOTER ================= */
+    .site-footer {
+      background: #0e0e0d;
+      border-top: 1px solid var(--border-dark);
+      padding: 20px 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #8f8d86;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- DARK TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="DynCare Home">
+        <span class="company-name">DYNCARE</span>
+      </a>
+
+      <div class="nav-actions">
+        <a href="welcome.html" class="btn-nav-outline">&larr; Client Portal</a>
+        <a href="index.html" class="btn-nav-outline">Home</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- FULL-WIDTH VERTICAL 3-STEP CHECK CONTAINER -->
+  <main class="studio-wrapper">
+
+    <!-- HEADER STRIP -->
+    <section class="studio-header-strip">
+      <div>
+        <span class="eyebrow-label">PRE-SESSION SAFETY SCREENING</span>
+        <h1 class="display-heading">3-Step Physical Condition Check</h1>
+      </div>
+      <div class="client-badge" id="clientIdentityBadge">Client: Guest Session</div>
+    </section>
+
+    <!-- STEP 1: SELECT PHYSICAL CONDITION / AREA -->
+    <section class="step-section-card">
+      <div class="step-header-banner">
+        <span class="step-number-pill">Step 1 of 3</span>
+        <h2 class="step-title-text">Select Primary Physical Condition or Discomfort Area</h2>
+      </div>
+
+      <div class="options-grid-3" id="conditionGrid">
+        <button type="button" class="choice-card tone-fresh selected" data-key="none" data-name="No Discomfort / Fresh" onclick="selectCondition(this)">
+          <span class="choice-title">No Discomfort / Fresh</span>
+          <span class="choice-sub">Muscles and joints feel ready for stamina blocks</span>
+        </button>
+
+        <button type="button" class="choice-card tone-orange" data-key="knee_ankle" data-name="Knee / Ankle Joint" onclick="selectCondition(this)">
+          <span class="choice-title">Knee / Ankle Joint</span>
+          <span class="choice-sub">Stiffness, impact sensitivity, or tendon tightness</span>
+        </button>
+
+        <button type="button" class="choice-card tone-orange" data-key="lower_back" data-name="Lower Back / Hip" onclick="selectCondition(this)">
+          <span class="choice-title">Lower Back / Hip</span>
+          <span class="choice-sub">Lumbar fatigue, hip flexor tightness, or posture strain</span>
+        </button>
+
+        <button type="button" class="choice-card tone-yellow" data-key="muscle_sore" data-name="Muscle Soreness (DOMS)" onclick="selectCondition(this)">
+          <span class="choice-title">Muscle Soreness (DOMS)</span>
+          <span class="choice-sub">Heavy calves, quads, or hamstrings from prior workouts</span>
+        </button>
+
+        <button type="button" class="choice-card tone-yellow" data-key="upper_body" data-name="Shoulder / Upper Body" onclick="selectCondition(this)">
+          <span class="choice-title">Shoulder / Upper Body</span>
+          <span class="choice-sub">Upper back tension or restricted arm swing</span>
+        </button>
+
+        <button type="button" class="choice-card tone-orange" data-key="fatigue" data-name="Low Sleep / High Fatigue" onclick="selectCondition(this)">
+          <span class="choice-title">Low Sleep / High Fatigue</span>
+          <span class="choice-sub">Elevated resting heart rate or under 5 hours sleep</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- STEP 2: DISCOMFORT INTENSITY & NOTES -->
+    <section class="step-section-card">
+      <div class="step-header-banner">
+        <span class="step-number-pill">Step 2 of 3</span>
+        <h2 class="step-title-text">Rate Discomfort Intensity &amp; Session Notes</h2>
+      </div>
+
+      <div class="options-grid-4" id="severityGrid">
+        <button type="button" class="choice-card tone-fresh selected" data-key="0" data-name="None (0/10)" onclick="selectSeverity(this)">
+          <span class="choice-title">None (0 / 10)</span>
+          <span class="choice-sub">Zero pain or limitation</span>
+        </button>
+
+        <button type="button" class="choice-card tone-yellow" data-key="1" data-name="Mild (1–3/10)" onclick="selectSeverity(this)">
+          <span class="choice-title">Mild (1–3 / 10)</span>
+          <span class="choice-sub">Noticeable tightness, warms up easily</span>
+        </button>
+
+        <button type="button" class="choice-card tone-orange" data-key="2" data-name="Moderate (4–6/10)" onclick="selectSeverity(this)">
+          <span class="choice-title">Moderate (4–6 / 10)</span>
+          <span class="choice-sub">Affects normal stride or breathing</span>
+        </button>
+
+        <button type="button" class="choice-card tone-red" data-key="3" data-name="Severe (7–10/10)" onclick="selectSeverity(this)">
+          <span class="choice-title">Severe (7–10 / 10)</span>
+          <span class="choice-sub">Sharp pain or strong dizziness</span>
+        </button>
+      </div>
+
+      <div class="field-box">
+        <label for="clientNoteInput">Additional Notes for Coach (Optional)</label>
+        <input type="text" id="clientNoteInput" placeholder="e.g., Slept 6 hours, slight right calf tightness after yesterday's run" />
+      </div>
+    </section>
+
+    <!-- STEP 3: INSTANT READINESS RECOMMENDATION & PROOF -->
+    <section class="step-section-card">
+      <div class="step-header-banner">
+        <span class="step-number-pill">Step 3 of 3</span>
+        <h2 class="step-title-text">Readiness Result &amp; Coach Verification</h2>
+      </div>
+
+      <div class="result-panel status-green" id="resultPanel">
+        <div class="result-top-bar">
+          <span class="status-tag" id="statusTag">● READY FOR FULL INTENSITY</span>
+          <span class="result-summary-pill" id="resultSelectionSummary">No Discomfort / Fresh &bull; None (0/10)</span>
+        </div>
+
+        <h3 class="result-headline" id="resultHeadline">Cleared for Full Endurance &amp; Interval Pacing</h3>
+        <p class="result-guidance" id="resultGuidance">
+          Your physical condition shows no limiting discomfort. You are cleared for full Zone-2 to Zone-4 stamina blocks, progressive intervals, and benchmark pacing drills at the studio.
+        </p>
+
+        <div class="result-metrics-bar">
+          <div class="metric-cell">
+            <strong>Target Heart-Rate Zone</strong>
+            <span id="metricZone">Zone 2 – Zone 4 (70%–88% Max HR)</span>
+          </div>
+          <div class="metric-cell">
+            <strong>Recommended Studio Session</strong>
+            <span id="metricProgram">5K Stamina Starter / All-Sport Interval</span>
+          </div>
+          <div class="metric-cell">
+            <strong>Check-Up Timestamp</strong>
+            <span id="metricTimestamp">Just now</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="action-buttons-bar">
+        <button type="button" class="btn-primary-dark" onclick="sendProofViaWhatsApp()">
+          Send Check-Up Proof via WhatsApp
+        </button>
+        <button type="button" class="btn-secondary-outline" onclick="saveReadinessLog()">
+          Save Log to Client Portal
+        </button>
+      </div>
+
+      <div class="save-toast" id="saveToast">
+        ✓ Readiness log saved! You can view or reopen it anytime in your Client Portal.
+      </div>
+    </section>
+
+  </main>
+
+  <!-- DARK FOOTER (Ganti alamat di bawah ini dengan alamat studio aslimu) -->
+  <footer class="site-footer">
+    &copy; 2026 DynCare Endurance &amp; Stamina Coaching Studio &bull; Jl. Girimulyo KM. 14, Balikpapan
+  </footer>
+
+  <script>
+    // Ganti dengan nomor WhatsApp pelatih (format internasional tanpa tanda +)
+    const COACH_WHATSAPP_NUMBER = "6281234567890";
+
+    let selectedCondition = { key: "none", name: "No Discomfort / Fresh" };
+    let selectedSeverity = { key: "0", name: "None (0/10)" };
+    let currentEvaluation = {};
+    let activeLogId = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const user = JSON.parse(localStorage.getItem("dyncare_user"));
+      if (user && user.name) {
+        document.getElementById("clientIdentityBadge").textContent = `Client: ${user.name} (${user.email})`;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const openId = localStorage.getItem("dyncare_open_id");
+
+      if (params.get("new") === "1") {
+        localStorage.removeItem("dyncare_open_id");
+        evaluateReadiness();
+      } else if (openId) {
+        loadSavedLog(openId);
+        localStorage.removeItem("dyncare_open_id");
+      } else {
+        evaluateReadiness();
+      }
+    });
+
+    function selectCondition(btn) {
+      document.querySelectorAll("#conditionGrid .choice-card").forEach(el => el.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedCondition = {
+        key: btn.getAttribute("data-key"),
+        name: btn.getAttribute("data-name")
+      };
+      evaluateReadiness();
+    }
+
+    function selectSeverity(btn) {
+      document.querySelectorAll("#severityGrid .choice-card").forEach(el => el.classList.remove("selected"));
+      btn.classList.add("selected");
+      selectedSeverity = {
+        key: btn.getAttribute("data-key"),
+        name: btn.getAttribute("data-name")
+      };
+      evaluateReadiness();
+    }
+
+    function getFormattedTimestamp() {
+      const now = new Date();
+      return now.toLocaleString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    function evaluateReadiness() {
+      const sev = Number(selectedSeverity.key);
+      const cond = selectedCondition.key;
+
+      let statusLevel = "green";
+      let statusLabel = "● READY FOR FULL INTENSITY";
+      let headline = "Cleared for Full Endurance & Interval Pacing";
+      let guidance = "Your physical condition shows no limiting discomfort. You are cleared for full Zone-2 to Zone-4 stamina blocks, progressive intervals, and benchmark pacing drills at the studio.";
+      let zone = "Zone 2 – Zone 4 (70%–88% Max HR)";
+      let program = "5K Stamina Starter / All-Sport Interval";
+
+      if (sev === 3) {
+        statusLevel = "red";
+        statusLabel = "● RECOVERY / POSTPONE HIGH INTENSITY";
+        headline = "High Discomfort Detected — Rest or Medical Check Advised";
+        guidance = "Intensity rated 7–10/10 indicates acute strain or fatigue. Avoid high-impact running or interval sprints today. Message your coach via WhatsApp to reschedule or switch to gentle mobility.";
+        zone = "Rest / Light Mobility Only (< 55% Max HR)";
+        program = "Session Reschedule / Active Rest";
+      } else if (sev === 2 || (cond !== "none" && sev >= 1)) {
+        statusLevel = "yellow";
+        statusLabel = "● MODIFIED PACING ADVISED";
+        headline = "Switch to Low-Impact Cardio & Controlled Breathwork";
+        guidance = `Mild-to-moderate ${selectedCondition.name.toLowerCase()} noted. Your coach will replace high-impact sprints with low-impact cadence work, posture alignment, and nasal/rhythmic breathing drills.`;
+        zone = "Zone 1 – Zone 2 Aerobic Base (60%–72% Max HR)";
+        program = "Low-Impact Cardio & Form";
+      } else if (cond !== "none" && sev === 0) {
+        statusLevel = "yellow";
+        statusLabel = "● MONITOR & WARM-UP FOCUS";
+        headline = "Cleared with Extended Joint & Mobility Warm-Up";
+        guidance = `You selected ${selectedCondition.name} with 0/10 discomfort. Your coach will include a targeted 10-minute mobility warm-up before starting main stamina blocks.`;
+        zone = "Zone 2 – Zone 3 Steady Pacing (65%–80% Max HR)";
+        program = "5K Stamina Starter / Low-Impact Cardio";
+      }
+
+      const timestamp = getFormattedTimestamp();
+      currentEvaluation = {
+        statusLevel,
+        statusLabel: statusLabel.replace("● ", ""),
+        headline,
+        guidance,
+        zone,
+        program,
+        timestamp
+      };
+
+      const panel = document.getElementById("resultPanel");
+      panel.className = `result-panel status-${statusLevel}`;
+      document.getElementById("statusTag").textContent = statusLabel;
+      document.getElementById("resultSelectionSummary").textContent = `${selectedCondition.name} • ${selectedSeverity.name}`;
+      document.getElementById("resultHeadline").textContent = headline;
+      document.getElementById("resultGuidance").textContent = guidance;
+      document.getElementById("metricZone").textContent = zone;
+      document.getElementById("metricProgram").textContent = program;
+      document.getElementById("metricTimestamp").textContent = timestamp;
+    }
+
+    function saveReadinessLog() {
+      const logs = JSON.parse(localStorage.getItem("dyncare_saved_logs")) || [];
+      const notes = document.getElementById("clientNoteInput").value.trim();
+
+      const logEntry = {
+        id: activeLogId || `log_${Date.now()}`,
+        logTitle: "Pre-Session Readiness Check",
+        conditionKey: selectedCondition.key,
+        conditionName: selectedCondition.name,
+        severityKey: selectedSeverity.key,
+        severityName: selectedSeverity.name,
+        notes,
+        statusLevel: currentEvaluation.statusLevel,
+        statusLabel: currentEvaluation.statusLabel,
+        updatedAt: currentEvaluation.timestamp
+      };
+
+      const existingIdx = logs.findIndex(item => item.id === logEntry.id);
+      if (existingIdx >= 0) {
+        logs[existingIdx] = logEntry;
+      } else {
+        logs.unshift(logEntry);
+        activeLogId = logEntry.id;
+      }
+
+      localStorage.setItem("dyncare_saved_logs", JSON.stringify(logs));
+
+      const toast = document.getElementById("saveToast");
+      toast.style.display = "block";
+      setTimeout(() => { toast.style.display = "none"; }, 3500);
+    }
+
+    function loadSavedLog(logId) {
+      const logs = JSON.parse(localStorage.getItem("dyncare_saved_logs")) || [];
+      const found = logs.find(item => item.id === logId);
+      if (!found) {
+        evaluateReadiness();
+        return;
+      }
+
+      activeLogId = found.id;
+      document.getElementById("clientNoteInput").value = found.notes || "";
+
+      if (found.conditionKey) {
+        const condBtn = document.querySelector(`#conditionGrid .choice-card[data-key="${found.conditionKey}"]`);
+        if (condBtn) selectCondition(condBtn);
+      }
+      if (found.severityKey !== undefined) {
+        const sevBtn = document.querySelector(`#severityGrid .choice-card[data-key="${found.severityKey}"]`);
+        if (sevBtn) selectSeverity(sevBtn);
+      }
+    }
+
+    function sendProofViaWhatsApp() {
+      saveReadinessLog();
+      const user = JSON.parse(localStorage.getItem("dyncare_user"));
+      const clientName = user && user.name ? user.name : "Client";
+      const notes = document.getElementById("clientNoteInput").value.trim();
+      const noteLine = notes ? `\n• Notes: ${notes}` : "";
+
+      const message =
+        `Hello DynCare Coach! Here is my completed 3-Step Physical Condition Check proof before my studio session:\n\n` +
+        `• Client: ${clientName}\n` +
+        `• Condition Area: ${selectedCondition.name}\n` +
+        `• Discomfort Intensity: ${selectedSeverity.name}\n` +
+        `• Readiness Status: ${currentEvaluation.statusLabel}\n` +
+        `• Recommended Zone: ${currentEvaluation.zone}${noteLine}\n` +
+        `• Checked At: ${currentEvaluation.timestamp}\n\n` +
+        `I am ready to confirm my studio session schedule!`;
+
+      window.open(`https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,1548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DynCare — Endurance &amp; Stamina Coaching Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-alabaster: #f5f4f0;
+      --surface: #ffffff;
+      --surface-stone: #ebe9e3;
+      --charcoal: #141414;
+      --charcoal-hover: #2b2b2b;
+      --accent-slate: #5b635e;
+      --text-main: #141414;
+      --text-muted: #686864;
+      --border-soft: #e2e0d8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-alabaster);
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+
+    .display-heading {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    /* ================= TOP NAVIGATION BAR ================= */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 244, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 28px;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    /* Sleek Tall Condensed Logo + Monochrome Gradient */
+    .company-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 42px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      transform: scaleY(1.16);
+      transform-origin: left center;
+      display: inline-block;
+      background: linear-gradient(120deg, #141414 0%, #3d433f 55%, #848c87 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-links-center {
+      display: flex;
+      gap: 28px;
+    }
+
+    @media (max-width: 780px) {
+      .nav-links-center { display: none; }
+      .company-name { font-size: 34px; }
+    }
+
+    .nav-links-center a {
+      text-decoration: none;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .nav-links-center a:hover {
+      color: var(--text-main);
+    }
+
+    .btn-nav-signin {
+      background: var(--charcoal);
+      color: #ffffff;
+      padding: 12px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+      font-size: 14.5px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-nav-signin:hover {
+      background: var(--charcoal-hover);
+      transform: translateY(-1px);
+    }
+
+    /* ================= HERO SECTION ================= */
+    .hero-wrapper-bg {
+      position: relative;
+      width: 100%;
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(245, 244, 240, 0.96) 0%,
+          rgba(245, 244, 240, 0.82) 45%,
+          rgba(245, 244, 240, 0.35) 100%
+        ),
+        url('bg.jpg');
+      background-size: cover;
+      background-position: center center;
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    @media (max-width: 860px) {
+      .hero-wrapper-bg {
+        background-image:
+          linear-gradient(
+            180deg,
+            rgba(245, 244, 240, 0.94) 0%,
+            rgba(245, 244, 240, 0.72) 100%
+          ),
+          url('bg.jpg');
+      }
+    }
+
+    .hero-section {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 46px 28px 54px;
+    }
+
+    .hero-split-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .hero-split-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+      .hero-section { padding: 30px 20px 38px; }
+    }
+
+    .eyebrow-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--accent-slate);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow-label::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--charcoal);
+      display: inline-block;
+    }
+
+    /* Prominent High-Contrast Gray Eyebrow for Private Studio Programs */
+    .eyebrow-prominent {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+      color: #141414;
+      background: #e4e2da;
+      border: 1.5px solid #141414;
+      padding: 7px 16px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      box-shadow: 0 3px 10px rgba(20, 20, 20, 0.06);
+    }
+
+    .eyebrow-prominent::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #141414;
+      display: inline-block;
+    }
+
+    .hero-title {
+      font-size: 46px;
+      line-height: 1.08;
+      margin-bottom: 16px;
+      color: var(--text-main);
+      text-transform: uppercase;
+    }
+
+    @media (min-width: 960px) {
+      .hero-title { font-size: 56px; }
+    }
+
+    .hero-desc {
+      font-size: 15px;
+      color: #2b2b28;
+      margin-bottom: 26px;
+      max-width: 510px;
+      font-weight: 500;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .btn-hero-primary {
+      background: var(--charcoal);
+      color: #ffffff;
+      border: none;
+      padding: 15px 28px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-hero-primary:hover {
+      background: var(--charcoal-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-hero-secondary {
+      background: rgba(255, 255, 255, 0.9);
+      color: var(--text-main);
+      border: 1.5px solid #c5c3ba;
+      padding: 14px 26px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .btn-hero-secondary:hover {
+      border-color: var(--charcoal);
+      background: var(--surface);
+    }
+
+    .hero-stats-strip {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(20, 20, 20, 0.15);
+    }
+
+    .stat-item strong {
+      display: block;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.2;
+    }
+
+    .stat-item span {
+      font-size: 12px;
+      color: #3f3f3c;
+    }
+
+    /* COMPACT LANDSCAPE PHOTO STACK */
+    .hero-dual-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      width: 100%;
+      max-width: 320px;
+      margin-left: auto;
+    }
+
+    @media (max-width: 860px) {
+      .hero-dual-stack {
+        max-width: 100%;
+        margin-left: 0;
+      }
+    }
+
+    .hero-photo-box {
+      width: 100%;
+      height: 165px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      box-shadow: 0 12px 28px rgba(20, 20, 20, 0.14);
+      background: var(--surface-stone);
+    }
+
+    .hero-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-start-crop {
+      object-position: 56% 38%;
+      transform: scale(1.22);
+    }
+
+    .img-finish-crop {
+      object-position: 50% 10%;
+    }
+
+    /* ================= SHARED SECTION CONTAINERS ================= */
+    .section-block {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 68px 28px;
+    }
+
+    @media (max-width: 768px) {
+      .section-block { padding: 48px 20px; }
+    }
+
+    .section-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .section-title {
+      font-size: 34px;
+      line-height: 1.15;
+      color: var(--text-main);
+    }
+
+    .section-sub {
+      font-size: 14.5px;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    /* ================= PROMO BANNER (STAMINA30) ================= */
+    .promo-strip {
+      background: var(--charcoal);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 24px 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 38px;
+    }
+
+    .promo-info h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 21px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .promo-info p {
+      font-size: 13.5px;
+      color: #cfcdc6;
+    }
+
+    .promo-code-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px dashed rgba(255, 255, 255, 0.35);
+      padding: 10px 16px;
+      border-radius: 12px;
+    }
+
+    .promo-code-text {
+      font-family: 'Outfit', monospace;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 1.2px;
+      color: #ffffff;
+    }
+
+    .btn-copy-promo {
+      background: #ffffff;
+      color: var(--charcoal);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-copy-promo:hover {
+      opacity: 0.88;
+    }
+
+    /* ================= COACHING SESSIONS GRID ================= */
+    .programs-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .programs-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .programs-grid { grid-template-columns: 1fr; }
+    }
+
+    .visual-program-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .visual-program-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 34px rgba(20, 20, 20, 0.07);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 175px;
+      background: var(--surface-stone);
+      overflow: hidden;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .img-top-pill {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(20, 20, 20, 0.85);
+      color: #ffffff;
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    .card-body-pad {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 18px;
+    }
+
+    .card-cat {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent-slate);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .card-title-modern {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 6px;
+      line-height: 1.25;
+    }
+
+    .card-sub-desc {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-price-tag {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+    }
+
+    .card-price-tag small {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .btn-card-pill {
+      width: 100%;
+      background: var(--surface-stone);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 11px 14px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-card-pill:hover {
+      background: var(--charcoal);
+      color: #ffffff;
+      border-color: var(--charcoal);
+    }
+
+    /* ================= REVIEWS SECTION (FORM TOP + HORIZONTAL CARDS BOTTOM) ================= */
+    .reviews-wrapper {
+      background: var(--bg-alabaster);
+      border-top: 1px solid var(--border-soft);
+      border-bottom: 1px solid var(--border-soft);
+    }
+
+    /* Centered Rating Form on Top */
+    .review-form-card {
+      max-width: 680px;
+      margin: 0 auto 44px;
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 10px 28px rgba(20, 20, 20, 0.04);
+    }
+
+    .review-form-card h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .review-form-card p {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid-2 { grid-template-columns: 1fr; }
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 10px;
+      border: 1px solid #d4d2c8;
+      background: #ffffff;
+      font-size: 13.5px;
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--charcoal);
+    }
+
+    /* INTERACTIVE CLICKABLE STARS */
+    .star-picker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-alabaster);
+      border: 1px solid #d4d2c8;
+      border-radius: 10px;
+      padding: 8px 16px;
+    }
+
+    .star-btn {
+      background: none;
+      border: none;
+      font-size: 28px;
+      line-height: 1;
+      color: #d4d2c8;
+      cursor: pointer;
+      transition: transform 0.15s ease, color 0.15s ease;
+      padding: 0 2px;
+    }
+
+    .star-btn:hover {
+      transform: scale(1.15);
+    }
+
+    .star-btn.active {
+      color: #f59e0b;
+    }
+
+    .star-hint-text {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-left: 10px;
+      font-weight: 600;
+    }
+
+    .btn-submit-review {
+      width: 100%;
+      background: var(--charcoal);
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit-review:hover {
+      background: var(--charcoal-hover);
+    }
+
+    /* Horizontal Editorial Review Cards Grid */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 1024px) {
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 580px) {
+      .reviews-grid { grid-template-columns: 1fr; }
+    }
+
+    .review-editorial-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+      box-shadow: 0 6px 20px rgba(20, 20, 20, 0.03);
+    }
+
+    .review-card-stars {
+      font-size: 15px;
+      letter-spacing: 2px;
+      color: #f59e0b;
+      margin-bottom: 14px;
+    }
+
+    .review-card-quote {
+      font-size: 13.5px;
+      font-style: italic;
+      color: #2c2c29;
+      line-height: 1.65;
+    }
+
+    .review-card-footer {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 6px;
+    }
+
+    .review-avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: #6c736e;
+      color: #ffffff;
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .review-author-name {
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.25;
+    }
+
+    .review-author-sport {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ================= DARK STUDIO BOOKING & LOCATION SECTION ================= */
+    .studio-dark-wrapper {
+      background: #181817;
+      color: #f5f4f0;
+      border-top: 1px solid #2b2b28;
+    }
+
+    .studio-dark-wrapper .eyebrow-label {
+      color: #e4e2da;
+    }
+
+    .studio-dark-wrapper .eyebrow-label::before {
+      background: #e4e2da;
+    }
+
+    .studio-dark-wrapper .section-title {
+      color: #ffffff;
+    }
+
+    .studio-dark-wrapper .section-sub {
+      color: #cfcdc6;
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    @media (max-width: 860px) {
+      .studio-grid { grid-template-columns: 1fr; }
+    }
+
+    .studio-info-card,
+    .studio-booking-card {
+      background: var(--surface);
+      color: var(--text-main);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 22px;
+      padding: 30px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    /* High-contrast monochrome gray badge */
+    .studio-badge {
+      display: inline-block;
+      background: #e4e2da;
+      border: 1.5px solid #141414;
+      color: #141414;
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.9px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .studio-detail-list {
+      list-style: none;
+      margin-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .studio-detail-list li {
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-soft);
+      font-size: 14px;
+      color: #1f1f1d;
+    }
+
+    .studio-detail-list li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .studio-detail-list strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--accent-slate);
+      margin-bottom: 2px;
+    }
+
+    .booking-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    @media (max-width: 500px) {
+      .booking-row-2 { grid-template-columns: 1fr; }
+    }
+
+    /* ================= EDITORIAL 4-COLUMN FOOTER ================= */
+    .site-footer {
+      background: #121211;
+      border-top: 1px solid #292926;
+      padding: 56px 28px 28px;
+      color: #a8a69f;
+      font-size: 13.5px;
+    }
+
+    .footer-container {
+      max-width: 1140px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1.1fr 1.2fr;
+      gap: 36px;
+      padding-bottom: 42px;
+      border-bottom: 1px solid #292926;
+    }
+
+    @media (max-width: 900px) {
+      .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .footer-brand-logo {
+      font-family: 'Oswald', sans-serif;
+      font-size: 36px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.95;
+      transform: scaleY(1.14);
+      transform-origin: left center;
+      display: inline-block;
+      margin-bottom: 14px;
+      background: linear-gradient(120deg, #ffffff 0%, #d4d2c8 60%, #8e9490 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .footer-brand-desc {
+      color: #a8a69f;
+      line-height: 1.65;
+      margin-bottom: 12px;
+      max-width: 290px;
+    }
+
+    .footer-address {
+      font-size: 12.5px;
+      color: #cfcdc6;
+      font-weight: 600;
+    }
+
+    .footer-col-title {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: #ffffff;
+      margin-bottom: 16px;
+    }
+
+    .footer-link-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .footer-link-list a {
+      color: #a8a69f;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-link-list a:hover {
+      color: #ffffff;
+    }
+
+    .footer-social-desc {
+      color: #a8a69f;
+      line-height: 1.6;
+      margin-bottom: 16px;
+    }
+
+    .footer-social-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-footer-social {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 10px;
+      border: 1px solid #383834;
+      background: rgba(255, 255, 255, 0.03);
+      color: #f5f4f0;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .btn-footer-social:hover {
+      background: #ffffff;
+      color: #141414;
+      border-color: #ffffff;
+    }
+
+    .footer-bottom-bar {
+      padding-top: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #7d7b75;
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#top" class="brand-logo" aria-label="DynCare Home">
+        <span class="company-name">DYNCARE</span>
+      </a>
+
+      <nav class="nav-links-center">
+        <a href="#top">Home</a>
+        <a href="#programs">Sessions</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Studio</a>
+      </nav>
+
+      <a href="welcome.html" class="btn-nav-signin">Start Check-Up</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <div class="hero-wrapper-bg">
+    <section class="hero-section">
+      <div class="hero-split-grid">
+        <!-- LEFT TEXT COLUMN -->
+        <div>
+          <span class="eyebrow-label">ENDURANCE &amp; STAMINA STUDIO</span>
+          <h1 class="hero-title display-heading">Build Lasting Stamina.</h1>
+          <p class="hero-desc">
+            Structured 1-on-1 endurance coaching and instant 3-step physical condition checks designed to help multi-sport athletes, runners, and students boost stamina safely.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="welcome.html" class="btn-hero-primary">Check Physical Condition Now!</a>
+            <a href="#programs" class="btn-hero-secondary">Book Coaching</a>
+          </div>
+
+          <div class="hero-stats-strip">
+            <div class="stat-item">
+              <strong>3-Step Check</strong>
+              <span>Instant Readiness</span>
+            </div>
+            <div class="stat-item">
+              <strong>100% Tailored</strong>
+              <span>Pacing &amp; Stamina</span>
+            </div>
+            <div class="stat-item">
+              <strong>Direct WA</strong>
+              <span>1-on-1 Coaching</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT 2 COMPACT LANDSCAPE PHOTOS -->
+        <div class="hero-dual-stack">
+          <div class="hero-photo-box">
+            <img src="foto1.jpg" alt="Endurance Start" class="img-start-crop" />
+          </div>
+          <div class="hero-photo-box">
+            <img src="foto2.jpg" alt="Endurance Finish" class="img-finish-crop" />
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- COACHING SESSIONS SECTION -->
+  <section id="programs" class="section-block">
+    <div class="section-header-row">
+      <div>
+        <span class="eyebrow-prominent">PRIVATE STUDIO PROGRAMS</span>
+        <h2 class="section-title display-heading">1-on-1 Endurance Sessions</h2>
+      </div>
+      <p class="section-sub">
+        All sessions are conducted privately at our Balikpapan studio with heart-rate pacing, breathing control, and progressive stamina blocks.
+      </p>
+    </div>
+
+    <!-- FIRST-SESSION PROMO CODE -->
+    <div class="promo-strip">
+      <div class="promo-info">
+        <h3>First-Session New Client Offer — 30% Off</h3>
+        <p>Mention or apply promo code during WhatsApp booking for 30% off your initial studio session.</p>
+      </div>
+      <div class="promo-code-box">
+        <span class="promo-code-text" id="promoCodeValue">STAMINA30</span>
+        <button type="button" class="btn-copy-promo" onclick="copyPromoCode(this)">Copy Code</button>
+      </div>
+    </div>
+
+    <!-- 4 SESSION CARDS -->
+    <div class="programs-grid">
+      <!-- PROGRAM 1 (USES foto3.jpg) -->
+      <div class="visual-program-card">
+        <div>
+          <div class="card-img-wrap">
+            <span class="img-top-pill">BEGINNER &amp; 5K</span>
+            <img src="foto3.jpg" alt="5K Stamina Starter" style="object-position: center 35%;" />
+          </div>
+          <div class="card-body-pad">
+            <div>
+              <span class="card-cat">AEROBIC BASE</span>
+              <h3 class="card-title-modern">5K Stamina Starter</h3>
+              <p class="card-sub-desc">60-min track pacing, breathing rhythm control, and Zone-2 endurance foundation.</p>
+            </div>
+            <div>
+              <div class="card-price-tag">Rp 150.000 <small>/ session</small></div>
+              <button type="button" class="btn-card-pill" onclick="bookPackageWA('5K Stamina Starter — Rp 150.000')">Book via WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRAM 2 (USES foto4.jpg) -->
+      <div class="visual-program-card">
+        <div>
+          <div class="card-img-wrap">
+            <span class="img-top-pill">MULTI-SPORT</span>
+            <img src="foto4.jpg" alt="All-Sport Interval Stamina" style="object-position: center 55%;" />
+          </div>
+          <div class="card-body-pad">
+            <div>
+              <span class="card-cat">HIGH-INTENSITY RECOVERY</span>
+              <h3 class="card-title-modern">All-Sport Interval Stamina</h3>
+              <p class="card-sub-desc">Explosive repeat-sprint endurance and fast heart-rate recovery for competitive sports.</p>
+            </div>
+            <div>
+              <div class="card-price-tag">Rp 175.000 <small>/ session</small></div>
+              <button type="button" class="btn-card-pill" onclick="bookPackageWA('All-Sport Interval Stamina — Rp 175.000')">Book via WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRAM 3 (USES foto5.jpg) -->
+      <div class="visual-program-card">
+        <div>
+          <div class="card-img-wrap">
+            <span class="img-top-pill">JOINT-FRIENDLY</span>
+            <img src="foto5.jpg" alt="Low-Impact Cardio & Form" style="object-position: center 22%;" />
+          </div>
+          <div class="card-body-pad">
+            <div>
+              <span class="card-cat">FORM &amp; BREATHWORK</span>
+              <h3 class="card-title-modern">Low-Impact Cardio &amp; Form</h3>
+              <p class="card-sub-desc">Controlled cadence drills and posture efficiency to build lung capacity without overload.</p>
+            </div>
+            <div>
+              <div class="card-price-tag">Rp 140.000 <small>/ session</small></div>
+              <button type="button" class="btn-card-pill" onclick="bookPackageWA('Low-Impact Cardio & Form — Rp 140.000')">Book via WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGRAM 4 -->
+      <div class="visual-program-card">
+        <div>
+          <div class="card-img-wrap">
+            <span class="img-top-pill">MOST POPULAR</span>
+            <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80" alt="Monthly Endurance Plan" />
+          </div>
+          <div class="card-body-pad">
+            <div>
+              <span class="card-cat">4-WEEK PROGRESSION</span>
+              <h3 class="card-title-modern">Monthly Endurance Plan</h3>
+              <p class="card-sub-desc">4 private studio sessions + weekly readiness tracking and personalized pacing targets.</p>
+            </div>
+            <div>
+              <div class="card-price-tag">Rp 520.000 <small>/ 4 sessions</small></div>
+              <button type="button" class="btn-card-pill" onclick="bookPackageWA('Monthly Endurance Plan (4 Sessions) — Rp 520.000')">Book via WhatsApp</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLIENT REVIEWS SECTION (RATING FORM FIRST -> HORIZONTAL EDITORIAL CARDS BELOW) -->
+  <div id="reviews" class="reviews-wrapper">
+    <section class="section-block">
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow-label">VERIFIED CLIENT FEEDBACK</span>
+          <h2 class="section-title display-heading">Client Experience Reviews</h2>
+        </div>
+        <p class="section-sub">
+          Rate your studio session first, or read what our clients say about their endurance progress below.
+        </p>
+      </div>
+
+      <!-- 1. EXPERIENCE RATING FORM (TOP) -->
+      <form class="review-form-card" id="reviewForm">
+        <h3>Experience Rating</h3>
+        <p>Your rating is saved in this browser so it remains visible when you refresh the page.</p>
+
+        <div class="field-group">
+          <label>Your Rating</label>
+          <div class="star-picker" id="starPicker" role="radiogroup" aria-label="Experience Rating">
+            <button type="button" class="star-btn" data-value="1" aria-label="1 star">★</button>
+            <button type="button" class="star-btn" data-value="2" aria-label="2 stars">★</button>
+            <button type="button" class="star-btn" data-value="3" aria-label="3 stars">★</button>
+            <button type="button" class="star-btn" data-value="4" aria-label="4 stars">★</button>
+            <button type="button" class="star-btn" data-value="5" aria-label="5 stars">★</button>
+            <span class="star-hint-text" id="starHintText">Select stars</span>
+          </div>
+          <input type="hidden" id="revRating" value="0" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="field-group">
+            <label for="revName">Your Name</label>
+            <input type="text" id="revName" placeholder="e.g., Damien Wong" required />
+          </div>
+
+          <div class="field-group">
+            <label for="revSport">Activity / Sport Focus</label>
+            <input type="text" id="revSport" placeholder="e.g., Running, Badminton, Fitness" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="revComment">Your Experience</label>
+          <textarea id="revComment" rows="3" placeholder="Share your experience..." required></textarea>
+        </div>
+
+        <button type="submit" class="btn-submit-review">Submit Rating</button>
+      </form>
+
+      <!-- 2. HORIZONTAL EDITORIAL REVIEW CARDS (BOTTOM) -->
+      <div class="reviews-grid" id="reviewsList"></div>
+    </section>
+  </div>
+
+  <!-- DARKENED STUDIO LOCATION & DIRECT WHATSAPP BOOKING SECTION -->
+  <div id="contact" class="studio-dark-wrapper">
+    <section class="section-block">
+      <div class="section-header-row">
+        <div>
+          <span class="eyebrow-label">BALIKPAPAN PRIVATE STUDIO</span>
+          <h2 class="section-title display-heading">Visit &amp; Book Your Slot</h2>
+        </div>
+        <p class="section-sub">
+          In-studio sessions only. Submit your details below and our coach will confirm your exact training schedule via WhatsApp.
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- STUDIO INFO -->
+        <div class="studio-info-card">
+          <span class="studio-badge">PRIVATE STUDIO ONLY — NO HOME VISITS</span>
+          <h3 class="display-heading" style="font-size: 26px; margin-bottom: 8px; color: #141414;">DynCare Training Studio</h3>
+          <p style="font-size: 14px; color: #4a4a46;">
+            Focused, distraction-free endurance assessment and 1-on-1 stamina coaching facility in Balikpapan.
+          </p>
+
+          <ul class="studio-detail-list">
+            <li>
+              <strong>Studio Address</strong>
+              Jl. Girimulyo KM. 14, Balikpapan, East Kalimantan
+            </li>
+            <li>
+              <strong>Operating Hours</strong>
+              Monday – Saturday: 06:30 – 20:00 WITA (Schedule confirmed via WhatsApp)
+            </li>
+            <li>
+              <strong>Before You Arrive</strong>
+              Run the <a href="welcome.html" style="color: #141414; font-weight: 700;">3-Step Physical Condition Check</a> so your coach prepares your exact heart-rate &amp; pacing zone.
+            </li>
+          </ul>
+        </div>
+
+        <!-- CUSTOM WHATSAPP BOOKING FORM -->
+        <form class="studio-booking-card" id="studioBookingForm">
+          <h3 class="display-heading" style="font-size: 24px; margin-bottom: 16px; color: #141414;">Direct Studio Booking</h3>
+
+          <div class="booking-row-2">
+            <div class="field-group">
+              <label for="bookName">Full Name</label>
+              <input type="text" id="bookName" placeholder="Your name" required />
+            </div>
+            <div class="field-group">
+              <label for="bookSession">Session Program</label>
+              <select id="bookSession">
+                <option value="5K Stamina Starter (Rp 150.000)">5K Stamina Starter (Rp 150.000)</option>
+                <option value="All-Sport Interval Stamina (Rp 175.000)">All-Sport Interval Stamina (Rp 175.000)</option>
+                <option value="Low-Impact Cardio & Form (Rp 140.000)">Low-Impact Cardio &amp; Form (Rp 140.000)</option>
+                <option value="Monthly Endurance Plan (Rp 520.000)">Monthly Endurance Plan (Rp 520.000)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="booking-row-2">
+            <div class="field-group">
+              <label for="bookGoal">Primary Goal / Sport</label>
+              <input type="text" id="bookGoal" placeholder="e.g., Improve 5K pace & stamina" required />
+            </div>
+            <div class="field-group">
+              <label for="bookPromo">Promo Code (Optional)</label>
+              <input type="text" id="bookPromo" placeholder="e.g., STAMINA30" />
+            </div>
+          </div>
+
+          <button type="submit" class="btn-submit-review">Confirm via WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </div>
+
+  <!-- EDITORIAL 4-COLUMN FOOTER -->
+  <footer class="site-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <!-- COLUMN 1: BRAND & STUDIO ADDRESS -->
+        <div>
+          <span class="footer-brand-logo">DYNCARE</span>
+          <p class="footer-brand-desc">
+            Private 1-on-1 endurance coaching and 3-step physical readiness checks to help athletes and active individuals build lasting stamina safely.
+          </p>
+          <div class="footer-address">Jl. Girimulyo KM. 14, Balikpapan</div>
+        </div>
+
+        <!-- COLUMN 2: QUICK LINKS -->
+        <div>
+          <h4 class="footer-col-title">Quick Links</h4>
+          <ul class="footer-link-list">
+            <li><a href="#top">Home</a></li>
+            <li><a href="welcome.html">Physical Condition Check</a></li>
+            <li><a href="#programs">Studio Sessions</a></li>
+            <li><a href="#reviews">Client Reviews</a></li>
+            <li><a href="#contact">Book Your Slot</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 3: SESSIONS -->
+        <div>
+          <h4 class="footer-col-title">Sessions</h4>
+          <ul class="footer-link-list">
+            <li><a href="#programs">5K Stamina Starter</a></li>
+            <li><a href="#programs">All-Sport Interval Stamina</a></li>
+            <li><a href="#programs">Low-Impact Cardio &amp; Form</a></li>
+            <li><a href="#programs">Monthly Endurance Plan</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMN 4: FOLLOW OUR STUDIO (INSTAGRAM & WHATSAPP) -->
+        <div>
+          <h4 class="footer-col-title">Follow Our Studio</h4>
+          <p class="footer-social-desc">
+            Daily stamina tips, pacing drills, and private studio session updates.
+          </p>
+          <div class="footer-social-row">
+            <a href="https://instagram.com/dyncare.studio" target="_blank" rel="noopener" class="btn-footer-social">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </a>
+            <a href="#contact" class="btn-footer-social">
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        &copy; 2026 DynCare Endurance &amp; Stamina Coaching Studio. All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Ganti dengan nomor WhatsApp pelatih (format internasional tanpa tanda +)
+    const COACH_WHATSAPP_NUMBER = "6281234567890";
+
+    // Copy Promo Code
+    function copyPromoCode(btn) {
+      const code = document.getElementById("promoCodeValue").textContent;
+      navigator.clipboard.writeText(code).then(() => {
+        const original = btn.textContent;
+        btn.textContent = "Copied!";
+        setTimeout(() => { btn.textContent = original; }, 1800);
+      });
+    }
+
+    // Formal Multi-Line WhatsApp Template for Session Cards
+    function bookPackageWA(packageName) {
+      const message =
+        `Hello DynCare Coach! I would like to book an in-studio endurance coaching session.\n\n` +
+        `• Selected Session: ${packageName}\n` +
+        `• Studio Location: Jl. Girimulyo KM. 14, Balikpapan\n` +
+        `• 3-Step Physical Condition Check: [Completed / Not Yet]\n\n` +
+        `Could you please share the available training schedule for this session? Thank you!`;
+
+      window.open(`https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    }
+
+    // Formal Multi-Line WhatsApp Template for Direct Studio Booking Form
+    document.getElementById("studioBookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("bookName").value.trim();
+      const session = document.getElementById("bookSession").value;
+      const goal = document.getElementById("bookGoal").value.trim();
+      const promo = document.getElementById("bookPromo").value.trim().toUpperCase();
+
+      const promoLine = promo ? `\n• Promo Code: ${promo}` : "";
+      const message =
+        `Hello DynCare Coach! I would like to request a private studio coaching session.\n\n` +
+        `• Client Name: ${name}\n` +
+        `• Selected Session: ${session}\n` +
+        `• Primary Goal / Sport: ${goal}${promoLine}\n` +
+        `• Studio Location: Jl. Girimulyo KM. 14, Balikpapan\n` +
+        `• 3-Step Physical Condition Check: [Completed / Not Yet]\n\n` +
+        `Please let me know the available schedule slots. Thank you!`;
+
+      window.open(`https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+    });
+
+    // Interactive Clickable Star Rating Picker
+    let selectedStarRating = 0;
+    const starButtons = document.querySelectorAll("#starPicker .star-btn");
+    const ratingInput = document.getElementById("revRating");
+    const starHintText = document.getElementById("starHintText");
+
+    function updateStarDisplay(count) {
+      starButtons.forEach(btn => {
+        const val = Number(btn.getAttribute("data-value"));
+        if (val <= count) {
+          btn.classList.add("active");
+        } else {
+          btn.classList.remove("active");
+        }
+      });
+      starHintText.textContent = count > 0 ? `${count} / 5 Stars` : "Select stars";
+    }
+
+    starButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedStarRating = Number(btn.getAttribute("data-value"));
+        ratingInput.value = selectedStarRating;
+        updateStarDisplay(selectedStarRating);
+      });
+    });
+
+    // Client Reviews with localStorage (4 Editorial Cards)
+    const STORAGE_KEY = "dyncare_client_reviews_v2";
+    const defaultReviews = [
+      {
+        name: "Damien Wong",
+        sport: "5K & 10K Runner",
+        rating: 5,
+        comment: "The pacing drills and breathing control fixed my side stitches within two sessions. Very structured private studio."
+      },
+      {
+        name: "Fachry Saputra",
+        sport: "Badminton & Basketball",
+        rating: 5,
+        comment: "All-Sport Interval Stamina noticeably improved my second-half recovery without feeling overly exhausted."
+      },
+      {
+        name: "Lana Rey",
+        sport: "Recreational Athlete",
+        rating: 5,
+        comment: "Doing the 3-step physical check before arriving helped adjust my session intensity when I was low on sleep."
+      },
+      {
+        name: "Putri Diyah",
+        sport: "Low-Impact Cardio & Core",
+        rating: 5,
+        comment: "The 1-on-1 posture and breathwork guidance built my stamina steadily without putting stress on my knees."
+      }
+    ];
+
+    function loadReviews() {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      return saved ? JSON.parse(saved) : defaultReviews;
+    }
+
+    function getInitials(name) {
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function renderReviews() {
+      const container = document.getElementById("reviewsList");
+      const reviews = loadReviews();
+      container.innerHTML = reviews.map(r => {
+        const filled = "★".repeat(Number(r.rating));
+        const empty = "☆".repeat(5 - Number(r.rating));
+        const initials = getInitials(r.name);
+        return `
+          <div class="review-editorial-card">
+            <div>
+              <div class="review-card-stars">${filled}<span style="color:#d4d2c8;">${empty}</span></div>
+              <p class="review-card-quote">"${escapeHTML(r.comment)}"</p>
+            </div>
+            <div class="review-card-footer">
+              <div class="review-avatar-circle">${escapeHTML(initials)}</div>
+              <div>
+                <div class="review-author-name">${escapeHTML(r.name)}</div>
+                <div class="review-author-sport">${escapeHTML(r.sport)}</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function escapeHTML(str) {
+      return str.replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    document.getElementById("reviewForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (selectedStarRating === 0) {
+        alert("Please tap the stars to select your rating first.");
+        return;
+      }
+
+      const newReview = {
+        name: document.getElementById("revName").value.trim(),
+        sport: document.getElementById("revSport").value.trim(),
+        rating: selectedStarRating,
+        comment: document.getElementById("revComment").value.trim()
+      };
+      const updated = [newReview, ...loadReviews()];
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      renderReviews();
+      this.reset();
+      selectedStarRating = 0;
+      ratingInput.value = "0";
+      updateStarDisplay(0);
+    });
+
+    renderReviews();
+  </script>
+</body>
+</html>

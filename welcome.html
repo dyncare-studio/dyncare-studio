@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Client Portal — DynCare Endurance &amp; Stamina Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-alabaster: #f5f4f0;
+      --surface: #ffffff;
+      --surface-stone: #ebe9e3;
+      --charcoal: #141414;
+      --charcoal-hover: #2b2b2b;
+      --accent-slate: #5b635e;
+      --text-main: #141414;
+      --text-muted: #686864;
+      --border-soft: #e2e0d8;
+      --danger-bg: #fef2f2;
+      --danger-text: #991b1b;
+      --danger-border: #fecaca;
+      --success-bg: #f0fdf4;
+      --success-text: #166534;
+      --success-border: #bbf7d0;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-alabaster);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
+    }
+
+    .display-heading {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= TOP NAVIGATION BAR ================= */
+    .navbar {
+      background: rgba(245, 244, 240, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-soft);
+      padding: 14px 28px;
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+    }
+
+    .company-name {
+      font-family: 'Oswald', sans-serif;
+      font-size: 40px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: -0.02em;
+      line-height: 0.9;
+      transform: scaleY(1.16);
+      transform-origin: left center;
+      display: inline-block;
+      background: linear-gradient(120deg, #141414 0%, #3d433f 55%, #848c87 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .btn-nav-back {
+      color: var(--text-main);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 9px 18px;
+      border-radius: 999px;
+      border: 1px solid #cbc8be;
+      background: var(--surface);
+      transition: all 0.2s;
+    }
+
+    .btn-nav-back:hover {
+      border-color: var(--charcoal);
+    }
+
+    .btn-nav-signout {
+      background: var(--surface-stone);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-nav-signout:hover {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border-color: var(--danger-border);
+    }
+
+    /* ================= AUTH VIEW (SIGN IN & CREATE ACCOUNT) ================= */
+    .auth-main {
+      flex: 1;
+      max-width: 1080px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+      display: grid;
+      grid-template-columns: 1fr 1.05fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (max-width: 860px) {
+      .auth-main {
+        grid-template-columns: 1fr;
+        padding: 32px 20px 48px;
+        gap: 28px;
+      }
+    }
+
+    .eyebrow-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--accent-slate);
+      margin-bottom: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .eyebrow-label::before {
+      content: "";
+      width: 22px;
+      height: 2px;
+      background: var(--charcoal);
+      display: inline-block;
+    }
+
+    .auth-intro h1 {
+      font-size: 42px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      color: var(--text-main);
+    }
+
+    .auth-intro p {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      max-width: 460px;
+    }
+
+    .auth-checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .auth-checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #2b2b28;
+    }
+
+    .check-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--charcoal);
+      color: #ffffff;
+      font-size: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .auth-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 34px 32px;
+      box-shadow: 0 18px 40px rgba(20, 20, 20, 0.05);
+    }
+
+    @media (max-width: 480px) {
+      .auth-card { padding: 26px 20px; }
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 4px;
+      margin-bottom: 24px;
+    }
+
+    .auth-tab-btn {
+      background: transparent;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .auth-tab-btn.active {
+      background: var(--charcoal);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(20, 20, 20, 0.14);
+    }
+
+    .auth-card-title {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    .auth-card-sub {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .alert-box {
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    .alert-error {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+    }
+
+    .alert-success {
+      background: var(--success-bg);
+      color: var(--success-text);
+      border: 1px solid var(--success-border);
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 11px;
+      border: 1.5px solid #d4d2c8;
+      background: #ffffff;
+      font-size: 14px;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .field-group input:focus {
+      border-color: var(--charcoal);
+    }
+
+    .btn-toggle-pass {
+      position: absolute;
+      right: 12px;
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-slate);
+      cursor: pointer;
+    }
+
+    .btn-toggle-pass:hover {
+      color: var(--charcoal);
+    }
+
+    .btn-auth-submit {
+      width: 100%;
+      background: var(--charcoal);
+      color: #ffffff;
+      border: none;
+      padding: 14px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-auth-submit:hover {
+      background: var(--charcoal-hover);
+      transform: translateY(-1px);
+    }
+
+    .auth-switch-hint {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .auth-switch-hint button {
+      background: none;
+      border: none;
+      color: var(--charcoal);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    /* ================= SIGNED-IN PORTAL VIEW ================= */
+    .portal-container {
+      flex: 1;
+      max-width: 980px;
+      width: 100%;
+      margin: 42px auto;
+      padding: 0 24px;
+    }
+
+    .welcome-hero-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 26px;
+      padding: 42px 34px;
+      box-shadow: 0 14px 34px rgba(20, 20, 20, 0.04);
+      margin-bottom: 24px;
+    }
+
+    .session-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #e4e2da;
+      border: 1px solid #141414;
+      color: #141414;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .welcome-hero-card h1 {
+      font-size: 38px;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .welcome-hero-card p {
+      color: var(--text-muted);
+      font-size: 15px;
+      max-width: 640px;
+      margin-bottom: 26px;
+    }
+
+    .portal-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-primary-dark {
+      background: var(--charcoal);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 14px 30px;
+      border-radius: 12px;
+      font-size: 14.5px;
+      font-weight: 700;
+      display: inline-block;
+      transition: all 0.2s;
+    }
+
+    .btn-primary-dark:hover {
+      background: var(--charcoal-hover);
+      transform: translateY(-1px);
+    }
+
+    /* SAVED LOGS HISTORY */
+    .history-card {
+      background: var(--surface);
+      border: 1px solid var(--border-soft);
+      border-radius: 24px;
+      padding: 28px;
+    }
+
+    .history-header-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .history-header-row h3 {
+      font-family: 'Outfit', system-ui, sans-serif;
+      font-size: 20px;
+    }
+
+    .btn-clear-all {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-clear-all:hover {
+      background: #fee2e2;
+    }
+
+    .history-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 14px;
+    }
+
+    .saved-item {
+      background: var(--bg-alabaster);
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .pill-green { background: #e3f1e8; color: #1b4d36; }
+    .pill-yellow { background: #f8efd8; color: #7a5514; }
+    .pill-red { background: #f9e4e2; color: #8c2620; }
+
+    .saved-item-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-open-saved {
+      flex: 1;
+      background: var(--surface);
+      color: var(--charcoal);
+      border: 1px solid #c5c3ba;
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-open-saved:hover {
+      background: var(--charcoal);
+      color: #ffffff;
+      border-color: var(--charcoal);
+    }
+
+    .btn-delete-log {
+      background: var(--surface);
+      color: var(--danger-text);
+      border: 1px solid var(--danger-border);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-delete-log:hover {
+      background: var(--danger-bg);
+      border-color: #f87171;
+    }
+
+    /* ================= FOOTER ================= */
+    .site-footer {
+      background: #121211;
+      border-top: 1px solid #292926;
+      padding: 24px;
+      text-align: center;
+      font-size: 12.5px;
+      color: #8f8d86;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand-logo" aria-label="DynCare Home">
+        <span class="company-name">DYNCARE</span>
+      </a>
+
+      <div class="nav-right">
+        <a href="index.html" class="btn-nav-back">&larr; Back to Home</a>
+        <button type="button" id="navSignOutBtn" class="btn-nav-signout hidden" onclick="signOutUser()">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= VIEW 1: SIGN IN / CREATE ACCOUNT ================= -->
+  <main id="authView" class="auth-main">
+    <div class="auth-intro">
+      <span class="eyebrow-label">CLIENT ACCESS PORTAL</span>
+      <h1 class="display-heading">Check Your Readiness Before Training.</h1>
+      <p>
+        Sign in with your email account or create a personal DynCare profile to run the 3-step physical condition check, save your logs, and share your readiness proof with your coach via WhatsApp.
+      </p>
+
+      <ul class="auth-checklist">
+        <li><span class="check-dot">1</span> Select any joint or muscle discomfort area</li>
+        <li><span class="check-dot">2</span> Rate your current discomfort intensity</li>
+        <li><span class="check-dot">3</span> Get instant safe endurance or recovery guidance</li>
+      </ul>
+    </div>
+
+    <div class="auth-card">
+      <div class="auth-tabs">
+        <button type="button" id="tabSignIn" class="auth-tab-btn active" onclick="switchAuthTab('signin')">Sign In</button>
+        <button type="button" id="tabRegister" class="auth-tab-btn" onclick="switchAuthTab('register')">Create Account</button>
+      </div>
+
+      <div id="authAlert" class="alert-box hidden"></div>
+
+      <!-- SIGN IN FORM -->
+      <form id="signInForm">
+        <h2 class="auth-card-title">Welcome Back</h2>
+        <p class="auth-card-sub">Enter your registered email address and password.</p>
+
+        <div class="field-group">
+          <label for="loginEmail">Email / Gmail Address</label>
+          <input type="email" id="loginEmail" placeholder="name@gmail.com" required />
+        </div>
+
+        <div class="field-group">
+          <label for="loginPassword">Password</label>
+          <div class="input-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <button type="button" class="btn-toggle-pass" onclick="togglePassword('loginPassword', this)">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-auth-submit">Sign In to Studio</button>
+
+        <div class="auth-switch-hint">
+          Don't have an account yet? <button type="button" onclick="switchAuthTab('register')">Create Account</button>
+        </div>
+      </form>
+
+      <!-- CREATE ACCOUNT FORM -->
+      <form id="registerForm" class="hidden">
+        <h2 class="auth-card-title">Create Your Account</h2>
+        <p class="auth-card-sub">Register with your email and create a password to save readiness logs.</p>
+
+        <div class="field-group">
+          <label for="regName">Full Name</label>
+          <input type="text" id="regName" placeholder="e.g., Damien Wong" required />
+        </div>
+
+        <div class="field-group">
+          <label for="regEmail">Email / Gmail Address</label>
+          <input type="email" id="regEmail" placeholder="name@gmail.com" required />
+        </div>
+
+        <div class="field-group">
+          <label for="regPassword">Create Password (min. 6 characters)</label>
+          <div class="input-wrap">
+            <input type="password" id="regPassword" minlength="6" placeholder="Create a password" required />
+            <button type="button" class="btn-toggle-pass" onclick="togglePassword('regPassword', this)">Show</button>
+          </div>
+        </div>
+
+        <button type="submit" class="btn-auth-submit">Create Account &amp; Continue</button>
+
+        <div class="auth-switch-hint">
+          Already registered? <button type="button" onclick="switchAuthTab('signin')">Sign In</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <!-- ================= VIEW 2: SIGNED-IN CLIENT PORTAL ================= -->
+  <main id="portalView" class="portal-container hidden">
+    <section class="welcome-hero-card">
+      <div class="session-pill" id="activeUserEmail">● Signed in</div>
+      <h1 id="welcomeUserHeading" class="display-heading">Welcome back!</h1>
+      <p>
+        Run your 3-step physical condition check before visiting our Balikpapan studio, then save or screenshot your result to send via WhatsApp so your coach can tailor your heart-rate pacing safely.
+      </p>
+
+      <div class="portal-actions">
+        <a href="studio.html?new=1" class="btn-primary-dark">+ Start Fresh Check</a>
+      </div>
+    </section>
+
+    <section class="history-card">
+      <div class="history-header-row">
+        <h3>Saved Readiness &amp; Stamina Logs (<span id="savedLogsCount">0</span>)</h3>
+        <button type="button" id="clearAllLogsBtn" class="btn-clear-all hidden" onclick="clearAllLogs()">Clear All Logs</button>
+      </div>
+      <div id="savedLogsGrid" class="history-grid"></div>
+    </section>
+  </main>
+
+  <!-- FOOTER (Ganti alamat di bawah ini dengan alamat studio aslimu) -->
+  <footer class="site-footer">
+    &copy; 2026 DynCare Endurance &amp; Stamina Coaching Studio &bull; Jl. Girimulyo KM. 14, Balikpapan
+  </footer>
+
+  <script>
+    const ACCOUNTS_DB_KEY = "dyncare_registered_accounts_v1";
+    const CURRENT_SESSION_KEY = "dyncare_user";
+    const LOGS_STORAGE_KEY = "dyncare_saved_logs";
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const activeUser = JSON.parse(localStorage.getItem(CURRENT_SESSION_KEY));
+      if (activeUser && activeUser.email) {
+        showPortalView(activeUser);
+      } else {
+        showAuthView();
+      }
+    });
+
+    function switchAuthTab(tab) {
+      clearAlert();
+      const signInForm = document.getElementById("signInForm");
+      const registerForm = document.getElementById("registerForm");
+      const tabSignIn = document.getElementById("tabSignIn");
+      const tabRegister = document.getElementById("tabRegister");
+
+      if (tab === "signin") {
+        signInForm.classList.remove("hidden");
+        registerForm.classList.add("hidden");
+        tabSignIn.classList.add("active");
+        tabRegister.classList.remove("active");
+      } else {
+        signInForm.classList.add("hidden");
+        registerForm.classList.remove("hidden");
+        tabSignIn.classList.remove("active");
+        tabRegister.classList.add("active");
+      }
+    }
+
+    function togglePassword(inputId, btn) {
+      const input = document.getElementById(inputId);
+      if (input.type === "password") {
+        input.type = "text";
+        btn.textContent = "Hide";
+      } else {
+        input.type = "password";
+        btn.textContent = "Show";
+      }
+    }
+
+    function showAlert(message, type) {
+      const box = document.getElementById("authAlert");
+      box.textContent = message;
+      box.className = `alert-box ${type === "error" ? "alert-error" : "alert-success"}`;
+      box.classList.remove("hidden");
+    }
+
+    function clearAlert() {
+      const box = document.getElementById("authAlert");
+      box.classList.add("hidden");
+      box.textContent = "";
+    }
+
+    function getRegisteredAccounts() {
+      return JSON.parse(localStorage.getItem(ACCOUNTS_DB_KEY)) || [];
+    }
+
+    // HANDLE CREATE ACCOUNT
+    document.getElementById("registerForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearAlert();
+
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
+      const password = document.getElementById("regPassword").value;
+
+      if (password.length < 6) {
+        showAlert("Password must be at least 6 characters long.", "error");
+        return;
+      }
+
+      const accounts = getRegisteredAccounts();
+      const existing = accounts.find(acc => acc.email === email);
+      if (existing) {
+        showAlert("This email is already registered. Please switch to Sign In.", "error");
+        return;
+      }
+
+      const newAccount = { name, email, password };
+      accounts.push(newAccount);
+      localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(accounts));
+
+      const sessionData = { name: newAccount.name, email: newAccount.email };
+      localStorage.setItem(CURRENT_SESSION_KEY, JSON.stringify(sessionData));
+      this.reset();
+      showPortalView(sessionData);
+    });
+
+    // HANDLE SIGN IN
+    document.getElementById("signInForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      clearAlert();
+
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      const accounts = getRegisteredAccounts();
+      const matched = accounts.find(acc => acc.email === email);
+
+      if (!matched) {
+        showAlert("No account found with this email. Please create an account first.", "error");
+        return;
+      }
+
+      if (matched.password !== password) {
+        showAlert("Incorrect password. Please try again.", "error");
+        return;
+      }
+
+      const sessionData = { name: matched.name, email: matched.email };
+      localStorage.setItem(CURRENT_SESSION_KEY, JSON.stringify(sessionData));
+      this.reset();
+      showPortalView(sessionData);
+    });
+
+    function showAuthView() {
+      document.getElementById("authView").classList.remove("hidden");
+      document.getElementById("portalView").classList.add("hidden");
+      document.getElementById("navSignOutBtn").classList.add("hidden");
+    }
+
+    function showPortalView(user) {
+      document.getElementById("authView").classList.add("hidden");
+      document.getElementById("portalView").classList.remove("hidden");
+      document.getElementById("navSignOutBtn").classList.remove("hidden");
+
+      document.getElementById("activeUserEmail").textContent = `● Active Account: ${user.email}`;
+      document.getElementById("welcomeUserHeading").textContent = `Welcome to DynCare, ${user.name}.`;
+
+      renderSavedLogs();
+    }
+
+    function renderSavedLogs() {
+      const logs = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY)) || [];
+      const container = document.getElementById("savedLogsGrid");
+      const clearBtn = document.getElementById("clearAllLogsBtn");
+
+      document.getElementById("savedLogsCount").textContent = logs.length;
+
+      if (logs.length === 0) {
+        clearBtn.classList.add("hidden");
+        container.innerHTML = `<div style="color:var(--text-muted); font-size:13.5px;">No saved readiness logs yet. Click <strong>+ Start Fresh Check</strong> above to run your first assessment.</div>`;
+        return;
+      }
+
+      clearBtn.classList.remove("hidden");
+      container.innerHTML = logs.map(log => {
+        const badgeClass = log.statusLevel === "green" ? "pill-green" : log.statusLevel === "yellow" ? "pill-yellow" : "pill-red";
+        return `
+          <div class="saved-item">
+            <div>
+              <span class="status-pill ${badgeClass}">${log.statusLabel}</span>
+              <div style="font-weight:700; font-size:15px; margin-bottom:2px;">${log.logTitle}</div>
+              <div style="font-size:12.5px; color:var(--text-muted);">${log.conditionName} &bull; Intensity: ${log.severityName}</div>
+              <div style="font-size:11.5px; color:#888680; margin-top:4px;">Saved: ${log.updatedAt}</div>
+            </div>
+            <div class="saved-item-actions">
+              <button type="button" class="btn-open-saved" onclick="openLogInStudio('${log.id}')">Reopen in Studio &rarr;</button>
+              <button type="button" class="btn-delete-log" onclick="deleteSavedLog('${log.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function deleteSavedLog(logId) {
+      const logs = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY)) || [];
+      const filtered = logs.filter(item => item.id !== logId);
+      localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(filtered));
+      renderSavedLogs();
+    }
+
+    function clearAllLogs() {
+      localStorage.removeItem(LOGS_STORAGE_KEY);
+      renderSavedLogs();
+    }
+
+    function openLogInStudio(logId) {
+      localStorage.setItem("dyncare_open_id", logId);
+      window.location.href = "studio.html";
+    }
+
+    function signOutUser() {
+      localStorage.removeItem(CURRENT_SESSION_KEY);
+      switchAuthTab("signin");
+      showAuthView();
+    }
+  </script>
+</body>
+</html>
