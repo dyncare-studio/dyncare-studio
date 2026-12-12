@@ -786,6 +786,24 @@
       color: var(--text-muted);
     }
 
+    /* ADMIN-ONLY DELETE BUTTON (?admin=1) */
+    .btn-delete-review {
+      margin-left: auto;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-delete-review:hover {
+      background: #fee2e2;
+    }
+
     /* ================= DARK STUDIO BOOKING & LOCATION SECTION ================= */
     .studio-dark-wrapper {
       background: #181817;
@@ -1414,6 +1432,9 @@
     // Ganti dengan nomor WhatsApp pelatih (format internasional tanpa tanda +)
     const COACH_WHATSAPP_NUMBER = "6285386189451";
 
+    // Admin Mode aktif hanya jika URL dibuka dengan ?admin=1 (misal: username.github.io/repo/?admin=1)
+    const IS_ADMIN_MODE = new URLSearchParams(window.location.search).get("admin") === "1";
+
     // Copy Promo Code
     function copyPromoCode(btn) {
       const code = document.getElementById("promoCodeValue").textContent;
@@ -1513,8 +1534,18 @@
     ];
 
     function loadReviews() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      return saved ? JSON.parse(saved) : defaultReviews;
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        return saved ? JSON.parse(saved) : [...defaultReviews];
+      } catch (err) {
+        return [...defaultReviews];
+      }
+    }
+
+    function saveReviews(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (err) {}
     }
 
     function getInitials(name) {
@@ -1526,10 +1557,13 @@
     function renderReviews() {
       const container = document.getElementById("reviewsList");
       const reviews = loadReviews();
-      container.innerHTML = reviews.map(r => {
+      container.innerHTML = reviews.map((r, index) => {
         const filled = "★".repeat(Number(r.rating));
         const empty = "☆".repeat(5 - Number(r.rating));
         const initials = getInitials(r.name);
+        const deleteButtonHTML = IS_ADMIN_MODE
+          ? `<button type="button" class="btn-delete-review" onclick="deleteReview(${index})">Delete</button>`
+          : "";
         return `
           <div class="review-editorial-card">
             <div>
@@ -1542,10 +1576,19 @@
                 <div class="review-author-name">${escapeHTML(r.name)}</div>
                 <div class="review-author-sport">${escapeHTML(r.sport)}</div>
               </div>
+              ${deleteButtonHTML}
             </div>
           </div>
         `;
       }).join("");
+    }
+
+    function deleteReview(index) {
+      if (!IS_ADMIN_MODE) return;
+      const reviews = loadReviews();
+      reviews.splice(index, 1);
+      saveReviews(reviews);
+      renderReviews();
     }
 
     function escapeHTML(str) {
@@ -1568,7 +1611,7 @@
         comment: document.getElementById("revComment").value.trim()
       };
       const updated = [newReview, ...loadReviews()];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+      saveReviews(updated);
       renderReviews();
       this.reset();
       selectedStarRating = 0;
