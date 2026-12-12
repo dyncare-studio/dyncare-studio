@@ -65,7 +65,19 @@
     .brand-logo {
       display: inline-flex;
       align-items: center;
+      gap: 12px;
       text-decoration: none;
+    }
+
+    .brand-logo-img {
+      width: 150px;
+      height: 54px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
+      background-color: #141414;
+      border: 1px solid rgba(20, 20, 20, 0.16);
+      flex-shrink: 0;
     }
 
     /* Sleek Tall Condensed Logo + Monochrome Gradient */
@@ -94,6 +106,7 @@
     @media (max-width: 780px) {
       .nav-links-center { display: none; }
       .company-name { font-size: 34px; }
+      .brand-logo-img { width: 124px; height: 44px; }
     }
 
     .nav-links-center a {
@@ -904,6 +917,24 @@
       }
     }
 
+    .footer-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .footer-logo-img {
+      width: 144px;
+      height: 50px;
+      object-fit: cover;
+      object-position: center;
+      border-radius: 12px;
+      background-color: #141414;
+      border: 1px solid #383834;
+      flex-shrink: 0;
+    }
+
     .footer-brand-logo {
       font-family: 'Oswald', sans-serif;
       font-size: 36px;
@@ -914,7 +945,6 @@
       transform: scaleY(1.14);
       transform-origin: left center;
       display: inline-block;
-      margin-bottom: 14px;
       background: linear-gradient(120deg, #ffffff 0%, #d4d2c8 60%, #8e9490 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -1009,6 +1039,7 @@
   <header class="navbar">
     <div class="nav-container">
       <a href="#top" class="brand-logo" aria-label="DynCare Home">
+        <img src="logo.jpeg" alt="DynCare Logo" class="brand-logo-img" />
         <span class="company-name">DYNCARE</span>
       </a>
 
@@ -1318,7 +1349,10 @@
       <div class="footer-grid">
         <!-- COLUMN 1: BRAND & STUDIO ADDRESS -->
         <div>
-          <span class="footer-brand-logo">DYNCARE</span>
+          <div class="footer-brand-row">
+            <img src="logo.jpeg" alt="DynCare Logo" class="footer-logo-img" />
+            <span class="footer-brand-logo">DYNCARE</span>
+          </div>
           <p class="footer-brand-desc">
             Private 1-on-1 endurance coaching and 3-step physical readiness checks to help athletes and active individuals build lasting stamina safely.
           </p>
@@ -1355,7 +1389,7 @@
             Daily stamina tips, pacing drills, and private studio session updates.
           </p>
           <div class="footer-social-row">
-            <a href="https://instagram.com/dyncare.studio" target="_blank" rel="noopener" class="btn-footer-social">
+            <a href="https://www.instagram.com/dync_a?gwpx=MTA0ZTJzb2ltcm40cA==" target="_blank" rel="noopener" class="btn-footer-social">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -1396,7 +1430,7 @@
         `Hello DynCare Coach! I would like to book an in-studio endurance coaching session.\n\n` +
         `• Selected Session: ${packageName}\n` +
         `• Studio Location: Jl. Girimulyo KM. 14, Balikpapan\n` +
-        `• 3-Step Physical Condition Check: [Completed / Not Yet]\n\n` +
+        `• 3-Step Physical Condition Check: [Completed / Not Yet] (Please attach your check-up screenshot here)\n\n` +
         `Could you please share the available training schedule for this session? Thank you!`;
 
       window.open(`https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
@@ -1417,7 +1451,7 @@
         `• Selected Session: ${session}\n` +
         `• Primary Goal / Sport: ${goal}${promoLine}\n` +
         `• Studio Location: Jl. Girimulyo KM. 14, Balikpapan\n` +
-        `• 3-Step Physical Condition Check: [Completed / Not Yet]\n\n` +
+        `• 3-Step Physical Condition Check: [Completed / Not Yet] (Please attach your check-up screenshot here)\n\n` +
         `Please let me know the available schedule slots. Thank you!`;
 
       window.open(`https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
