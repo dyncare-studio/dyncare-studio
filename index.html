@@ -839,6 +839,12 @@
       border-radius: 22px;
       padding: 30px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+      transition: box-shadow 0.35s ease, transform 0.35s ease;
+    }
+
+    .studio-booking-card.highlight-focus {
+      box-shadow: 0 0 0 3px #ffffff, 0 22px 48px rgba(0, 0, 0, 0.45);
+      transform: translateY(-3px);
     }
 
     .studio-badge {
@@ -1152,7 +1158,7 @@
             </div>
             <div>
               <div class="card-price-tag">Rp 150.000 <small>/ session</small></div>
-              <button type="button" class="btn-card-pill" onclick="bookPackageWA('5K Stamina Starter — Rp 150.000')">Book via WhatsApp</button>
+              <button type="button" class="btn-card-pill" onclick="selectSessionAndScroll('5K Stamina Starter (Rp 150.000)')">Select &amp; Book Slot</button>
             </div>
           </div>
         </div>
@@ -1173,7 +1179,7 @@
             </div>
             <div>
               <div class="card-price-tag">Rp 175.000 <small>/ session</small></div>
-              <button type="button" class="btn-card-pill" onclick="bookPackageWA('All-Sport Interval Stamina — Rp 175.000')">Book via WhatsApp</button>
+              <button type="button" class="btn-card-pill" onclick="selectSessionAndScroll('All-Sport Interval Stamina (Rp 175.000)')">Select &amp; Book Slot</button>
             </div>
           </div>
         </div>
@@ -1194,7 +1200,7 @@
             </div>
             <div>
               <div class="card-price-tag">Rp 140.000 <small>/ session</small></div>
-              <button type="button" class="btn-card-pill" onclick="bookPackageWA('Low-Impact Cardio & Form — Rp 140.000')">Book via WhatsApp</button>
+              <button type="button" class="btn-card-pill" onclick="selectSessionAndScroll('Low-Impact Cardio & Form (Rp 140.000)')">Select &amp; Book Slot</button>
             </div>
           </div>
         </div>
@@ -1215,7 +1221,7 @@
             </div>
             <div>
               <div class="card-price-tag">Rp 520.000 <small>/ 4 sessions</small></div>
-              <button type="button" class="btn-card-pill" onclick="bookPackageWA('Monthly Endurance Plan (4 Sessions) — Rp 520.000')">Book via WhatsApp</button>
+              <button type="button" class="btn-card-pill" onclick="selectSessionAndScroll('Monthly Endurance Plan (Rp 520.000)')">Select &amp; Book Slot</button>
             </div>
           </div>
         </div>
@@ -1400,7 +1406,7 @@
             Daily stamina tips, pacing drills, and private studio session updates.
           </p>
           <div class="footer-social-row">
-            <a href="https://www.instagram.com/dync_a?gwpx=MTA0ZTJzb2ltcm40cA==" target="_blank" rel="noopener" class="btn-footer-social">
+            <a href="https://www.instagram.com/dync_a/" target="_blank" rel="noopener" class="btn-footer-social">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
                 <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
@@ -1451,19 +1457,34 @@
       });
     }
 
-    // WhatsApp Booking from Session Cards
-    function bookPackageWA(packageName) {
-      const message =
-        `Hello DynCare Coach! I would like to book an in-studio endurance coaching session.\n\n` +
-        `• Selected Session: ${packageName}\n` +
-        `• Studio Location: Jl. Girimulyo KM. 14, Balikpapan\n` +
-        `• 3-Step Physical Condition Check: [Completed / Not Yet] (Please attach your check-up screenshot here)\n\n` +
-        `Could you please share the available training schedule for this session? Thank you!`;
+    // Pilih Program dari Kartu -> Scroll ke Visit & Book Your Slot -> Auto-pilih di Dropdown
+    function selectSessionAndScroll(sessionValue) {
+      const sessionSelect = document.getElementById("bookSession");
+      const contactSection = document.getElementById("contact");
+      const bookingCard = document.getElementById("studioBookingForm");
+      const nameInput = document.getElementById("bookName");
 
-      window.open(`https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
+      if (sessionSelect) {
+        sessionSelect.value = sessionValue;
+      }
+
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+
+      if (bookingCard) {
+        bookingCard.classList.add("highlight-focus");
+        setTimeout(() => {
+          bookingCard.classList.remove("highlight-focus");
+        }, 1600);
+      }
+
+      setTimeout(() => {
+        if (nameInput) nameInput.focus({ preventScroll: true });
+      }, 650);
     }
 
-    // WhatsApp Booking from Direct Studio Form
+    // WhatsApp Booking ONLY from Direct Studio Form (Visit & Book Your Slot)
     document.getElementById("studioBookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("bookName").value.trim();
@@ -1478,7 +1499,7 @@
         `• Selected Session: ${session}\n` +
         `• Primary Goal / Sport: ${goal}${promoLine}\n` +
         `• Studio Location: Jl. Girimulyo KM. 14, Balikpapan\n` +
-        `• 3-Step Physical Condition Check: [Completed / Not Yet] (Please attach your check-up screenshot here)\n\n` +
+        `• 3-Step Physical Condition Check: [Completed / Not Yet] (Please share your check-up proof or screenshot in this chat)\n\n` +
         `Please let me know the available schedule slots. Thank you!`;
 
       window.open(`https://wa.me/${COACH_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, "_blank");
