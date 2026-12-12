@@ -692,8 +692,26 @@
     const CURRENT_SESSION_KEY = "dyncare_user";
     const LOGS_STORAGE_KEY = "dyncare_saved_logs";
 
+    function safeReadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function safeWriteStorage(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+        return true;
+      } catch (err) {
+        return false;
+      }
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
-      const activeUser = JSON.parse(localStorage.getItem(CURRENT_SESSION_KEY));
+      const activeUser = safeReadStorage(CURRENT_SESSION_KEY, null);
       if (activeUser && activeUser.email) {
         showPortalView(activeUser);
       } else {
@@ -746,7 +764,8 @@
     }
 
     function getRegisteredAccounts() {
-      return JSON.parse(localStorage.getItem(ACCOUNTS_DB_KEY)) || [];
+      const list = safeReadStorage(ACCOUNTS_DB_KEY, []);
+      return Array.isArray(list) ? list : [];
     }
 
     // HANDLE CREATE ACCOUNT
@@ -756,7 +775,7 @@
 
       const name = document.getElementById("regName").value.trim();
       const email = document.getElementById("regEmail").value.trim().toLowerCase();
-      const password = document.getElementById("regPassword").value;
+      const password = document.getElementById("regPassword").value.trim();
 
       if (password.length < 6) {
         showAlert("Password must be at least 6 characters long.", "error");
@@ -764,7 +783,7 @@
       }
 
       const accounts = getRegisteredAccounts();
-      const existing = accounts.find(acc => acc.email === email);
+      const existing = accounts.find(acc => (acc.email || "").trim().toLowerCase() === email);
       if (existing) {
         showAlert("This email is already registered. Please switch to Sign In.", "error");
         return;
@@ -772,10 +791,14 @@
 
       const newAccount = { name, email, password };
       accounts.push(newAccount);
-      localStorage.setItem(ACCOUNTS_DB_KEY, JSON.stringify(accounts));
+      const saved = safeWriteStorage(ACCOUNTS_DB_KEY, accounts);
+      if (!saved) {
+        showAlert("Browser storage is blocked. Please open this page in a normal browser tab (not private mode).", "error");
+        return;
+      }
 
       const sessionData = { name: newAccount.name, email: newAccount.email };
-      localStorage.setItem(CURRENT_SESSION_KEY, JSON.stringify(sessionData));
+      safeWriteStorage(CURRENT_SESSION_KEY, sessionData);
       this.reset();
       showPortalView(sessionData);
     });
@@ -786,23 +809,23 @@
       clearAlert();
 
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
-      const password = document.getElementById("loginPassword").value;
+      const password = document.getElementById("loginPassword").value.trim();
 
       const accounts = getRegisteredAccounts();
-      const matched = accounts.find(acc => acc.email === email);
+      const matched = accounts.find(acc => (acc.email || "").trim().toLowerCase() === email);
 
       if (!matched) {
         showAlert("No account found with this email. Please create an account first.", "error");
         return;
       }
 
-      if (matched.password !== password) {
+      if ((matched.password || "").trim() !== password) {
         showAlert("Incorrect password. Please try again.", "error");
         return;
       }
 
       const sessionData = { name: matched.name, email: matched.email };
-      localStorage.setItem(CURRENT_SESSION_KEY, JSON.stringify(sessionData));
+      safeWriteStorage(CURRENT_SESSION_KEY, sessionData);
       this.reset();
       showPortalView(sessionData);
     });
@@ -825,7 +848,7 @@
     }
 
     function renderSavedLogs() {
-      const logs = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY)) || [];
+      const logs = safeReadStorage(LOGS_STORAGE_KEY, []);
       const container = document.getElementById("savedLogsGrid");
       const clearBtn = document.getElementById("clearAllLogsBtn");
 
@@ -858,24 +881,24 @@
     }
 
     function deleteSavedLog(logId) {
-      const logs = JSON.parse(localStorage.getItem(LOGS_STORAGE_KEY)) || [];
+      const logs = safeReadStorage(LOGS_STORAGE_KEY, []);
       const filtered = logs.filter(item => item.id !== logId);
-      localStorage.setItem(LOGS_STORAGE_KEY, JSON.stringify(filtered));
+      safeWriteStorage(LOGS_STORAGE_KEY, filtered);
       renderSavedLogs();
     }
 
     function clearAllLogs() {
-      localStorage.removeItem(LOGS_STORAGE_KEY);
+      try { localStorage.removeItem(LOGS_STORAGE_KEY); } catch (e) {}
       renderSavedLogs();
     }
 
     function openLogInStudio(logId) {
-      localStorage.setItem("dyncare_open_id", logId);
+      try { localStorage.setItem("dyncare_open_id", logId); } catch (e) {}
       window.location.href = "studio.html";
     }
 
     function signOutUser() {
-      localStorage.removeItem(CURRENT_SESSION_KEY);
+      try { localStorage.removeItem(CURRENT_SESSION_KEY); } catch (e) {}
       switchAuthTab("signin");
       showAuthView();
     }
